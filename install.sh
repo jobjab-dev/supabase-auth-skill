@@ -155,6 +155,7 @@ else
     "skills/supabase-auth/references/oauth-social.md"
     "skills/supabase-auth/references/phone-otp.md"
     "skills/supabase-auth/references/mfa-totp.md"
+    "skills/supabase-auth/references/user-security-settings.md"
     "adapters/cursor/supabase-auth.mdc"
     "adapters/copilot/copilot-instructions.md"
     "AGENTS.md"
@@ -254,6 +255,7 @@ install_skill_bundle() {
   copy_file "skills/supabase-auth/references/oauth-social.md" "${base_dir}/references/oauth-social.md"
   copy_file "skills/supabase-auth/references/phone-otp.md" "${base_dir}/references/phone-otp.md"
   copy_file "skills/supabase-auth/references/mfa-totp.md" "${base_dir}/references/mfa-totp.md"
+  copy_file "skills/supabase-auth/references/user-security-settings.md" "${base_dir}/references/user-security-settings.md"
 }
 
 log "Installing Supabase Auth Skill into: ${TARGET_ABS}"

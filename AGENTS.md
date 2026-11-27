@@ -17,3 +17,4 @@ When `skills/supabase-auth/` exists, load ONLY the file needed for the task:
 - `skills/supabase-auth/references/oauth-social.md` — Google/Facebook PKCE OAuth, `/auth/callback`, Account Linking.
 - `skills/supabase-auth/references/phone-otp.md` — E.164 Phone/SMS OTP, Rate Limits, Turnstile.
 - `skills/supabase-auth/references/mfa-totp.md` — TOTP QR Enrollment, `aal2` Middleware & RLS.
+- `skills/supabase-auth/references/user-security-settings.md` — Account Security Settings (2FA toggle, password/social links, session sign-out, server-side deletion, login history & alerts).

@@ -33,3 +33,4 @@ If `skills/supabase-auth/references/` exists in the workspace, load ONLY the mat
 - Google/Facebook OAuth (PKCE), `/auth/callback`, linking -> `oauth-social.md`
 - Phone/SMS OTP, E.164, rate limits, Turnstile -> `phone-otp.md`
 - TOTP MFA, QR code, `aal2` Middleware & RLS -> `mfa-totp.md`
+- Account Security Settings (2FA manage, password/social links, sessions, server deletion, login history & alerts) -> `user-security-settings.md`

@@ -20,6 +20,7 @@ The core [`SKILL.md`](skills/supabase-auth/SKILL.md) stays ultra-concise (68 lin
 | [`references/oauth-social.md`](skills/supabase-auth/references/oauth-social.md) | Google & Facebook PKCE OAuth, `/auth/callback` (`exchangeCodeForSession`), `linkIdentity`/`unlinkIdentity` |
 | [`references/phone-otp.md`](skills/supabase-auth/references/phone-otp.md) | Strict E.164 normalization, SMS OTP, Cloudflare Turnstile, Rate Limits & SMS pumping defense |
 | [`references/mfa-totp.md`](skills/supabase-auth/references/mfa-totp.md) | Native `mfa.enroll()` + QR Code, `challenge`/`verify`, `getAuthenticatorAssuranceLevel()`, `aal2` Middleware & RLS |
+| [`references/user-security-settings.md`](skills/supabase-auth/references/user-security-settings.md) | Account Security Settings: 2FA manage (`aal2` to unenroll), password/social links, session sign-out (`global`/`others`), server-side deletion, login history & Resend alerts |
 
 ---
 
@@ -78,6 +79,7 @@ curl -fsSL https://raw.githubusercontent.com/jobjab-dev/supabase-auth-skill/main
 - **Add Google/Facebook OAuth:** `"Implement Google and Facebook login with PKCE and /auth/callback using skills/supabase-auth/references/oauth-social.md."`
 - **Add TOTP 2FA + `aal2` RLS:** `"Add TOTP MFA enrollment (QR code + verify) and enforce aal2 in Middleware and Supabase RLS following skills/supabase-auth/references/mfa-totp.md."`
 - **Add SMS OTP Safely:** `"Build Phone OTP login with strict E.164 normalization and Cloudflare Turnstile following skills/supabase-auth/references/phone-otp.md."`
+- **Build Account Security Settings:** `"Create a user Account Security Settings page (2FA toggle requiring aal2 to disable, change password, linked accounts, sign-out all/other devices, server-side account deletion, and login history with Resend new-device alerts) using skills/supabase-auth/references/user-security-settings.md."`
 
 ---
 
@@ -103,7 +105,8 @@ curl -fsSL https://raw.githubusercontent.com/jobjab-dev/supabase-auth-skill/main
             ├── email-password.md
             ├── mfa-totp.md
             ├── oauth-social.md
-            └── phone-otp.md
+            ├── phone-otp.md
+            └── user-security-settings.md
 ```
 
 ## License

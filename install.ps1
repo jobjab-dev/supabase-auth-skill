@@ -147,6 +147,7 @@ try {
             'skills/supabase-auth/references/oauth-social.md',
             'skills/supabase-auth/references/phone-otp.md',
             'skills/supabase-auth/references/mfa-totp.md',
+            'skills/supabase-auth/references/user-security-settings.md',
             'adapters/cursor/supabase-auth.mdc',
             'adapters/copilot/copilot-instructions.md',
             'AGENTS.md'
@@ -251,6 +252,7 @@ try {
         Copy-SkillFile 'skills/supabase-auth/references/oauth-social.md' "$BaseRel/references/oauth-social.md"
         Copy-SkillFile 'skills/supabase-auth/references/phone-otp.md' "$BaseRel/references/phone-otp.md"
         Copy-SkillFile 'skills/supabase-auth/references/mfa-totp.md' "$BaseRel/references/mfa-totp.md"
+        Copy-SkillFile 'skills/supabase-auth/references/user-security-settings.md' "$BaseRel/references/user-security-settings.md"
     }
 
     Write-Output "Installing Supabase Auth Skill into: $TargetAbs"

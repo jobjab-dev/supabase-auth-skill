@@ -3,7 +3,7 @@ name: supabase-auth
 description: Use when building, configuring, or auditing Supabase Auth authentication and security on Web apps (@supabase/ssr), including Email/Password, Google/Facebook OAuth (PKCE), Phone/SMS OTP, TOTP MFA (aal2 + RLS), Cloudflare Turnstile, or session/redirect hardening.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   platform-focus: "web-first (extensible to mobile/desktop)"
 ---
 
@@ -39,6 +39,7 @@ Load **ONLY** the reference file(s) required for the current task to save tokens
 | Google / Facebook OAuth, PKCE `/auth/callback`, Account linking | `references/oauth-social.md` |
 | Phone / SMS OTP, E.164 formatting, Rate limits, Turnstile against SMS pumping | `references/phone-otp.md` |
 | 2FA (TOTP) enroll/QR, `challenge`/`verify`, `aal2` Middleware + RLS | `references/mfa-totp.md` |
+| Account Security Settings (2FA manage/unenroll, password/social links, sign-out devices, server-side account deletion, login history & alerts) | `references/user-security-settings.md` |
 | *(Future Mobile / Desktop)* Expo/React Native/Flutter/Electron PKCE adapters | Add `references/mobile-desktop.md` without modifying rules above |
 
 ## 3. Anti-Patterns (`DON'T` vs `DO`)
