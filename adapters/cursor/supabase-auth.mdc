@@ -1,0 +1,35 @@
+---
+description: Build, configure, or audit Supabase Auth authentication and security on Web apps (@supabase/ssr), including Email/Password, Google/Facebook OAuth (PKCE), Phone/SMS OTP, TOTP MFA (aal2 + RLS), Cloudflare Turnstile, and open-redirect/session hardening.
+globs: "**/*.{ts,tsx,js,jsx,mjs,cjs,sql,env*}"
+alwaysApply: false
+---
+
+# Supabase Auth & Security Rules
+
+Enforce native **Supabase Auth** (`@supabase/ssr` for Web) across every authentication, session, MFA, and authorization boundary.
+
+## Non-Negotiable Rules
+
+1. **Native Supabase Auth Only — Zero Custom Crypto/OTP**:
+   - Use ONLY native **Supabase Auth** (`@supabase/ssr` with `getAll`/`setAll` cookies) and native **`supabase.auth.mfa`**.
+   - NEVER install `otplib`, `speakeasy`, `bcryptjs`, or roll custom JWT/session/OTP logic.
+2. **Server-Side Verification & Key Protection**:
+   - ALWAYS verify identity server-side/middleware using `await supabase.auth.getUser()`. NEVER trust `getSession()` on the server.
+   - NEVER accept `user_id` from client request bodies/params; derive `user.id` strictly from server `getUser()`.
+   - NEVER expose `SUPABASE_SERVICE_ROLE_KEY` in client code (`NEXT_PUBLIC_*`, `VITE_*`, browser bundles).
+3. **MFA (TOTP) & `aal2` Enforcement**:
+   - Follow `mfa.enroll()` -> `mfa.challenge()` -> `mfa.verify()`.
+   - Check `mfa.getAuthenticatorAssuranceLevel()` and enforce `aal2` in BOTH Middleware AND Postgres RLS (`(auth.jwt() ->> 'aal') = 'aal2'`).
+4. **Form, Bot & Redirect Security**:
+   - **Generic Errors**: Never reveal whether an email/phone exists (`"Invalid email or password"`).
+   - **Password Policy**: Minimum 8–12+ characters + enable **Leaked Password Protection** (HIBP).
+   - **Cloudflare Turnstile**: Attach `options.captchaToken` on Register, Login, Password Reset, and SMS OTP requests.
+   - **Open Redirect Protection**: Validate `redirectTo` / `next` (must start with single `/`; reject `//`, `/\`, `http:`, `@`, control chars).
+
+## Reference Routing
+
+If `skills/supabase-auth/references/` exists in the workspace, load ONLY the matching file:
+- Email/Password, verification, reset, `@supabase/ssr` -> `email-password.md`
+- Google/Facebook OAuth (PKCE), `/auth/callback`, linking -> `oauth-social.md`
+- Phone/SMS OTP, E.164, rate limits, Turnstile -> `phone-otp.md`
+- TOTP MFA, QR code, `aal2` Middleware & RLS -> `mfa-totp.md`
